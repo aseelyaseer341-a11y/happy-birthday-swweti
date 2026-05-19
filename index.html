@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ميلاد محمد الملكي 👑</title>
+    
+    <!-- خطوط جوجل لفخامة النصوص -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة الشرائط الملونة (Confetti) من الإنترنت -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- ربط ملف الستاين المنفصل -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- مربع "حبك اتغير" البيظهر عند الإجابة الخطأ -->
+    <div id="wrongPopup" class="wrong-popup">حبك اتغير 💔</div>
+
+    <!-- [1] سلايد كلمة السر -->
+    <div class="slide active" id="slide-password">
+        <h2>🔒 بوابة الدخول الملكية</h2>
+        <p class="subtitle">ادخل كلمة السر السرية للدخول إلى عالمك</p>
+        <input type="password" id="passwordInput" class="password-input" placeholder="اكتب كلمة السر هنا...">
+        <br>
+        <button class="btn" onclick="checkPassword()">دخول</button>
+        <p id="passwordError" class="error-msg">كلمة السر غلط! حاول تاني 😉</p>
+    </div>
+
+    <!-- [2] سلايد الكويز (الأسئلة الأربعة) -->
+    <div class="slide" id="slide-quiz">
+        <h2 id="quiz-title">سؤال الكويز</h2>
+        <div class="quiz-container">
+            <h3 id="questionText">هنا نص السؤال؟</h3>
+            <div class="options-grid" id="optionsGrid">
+                <!-- الخيارات بتنزل هنا تلقائياً عن طريق الجافاسكريبت -->
+            </div>
+        </div>
+    </div>
+
+    <!-- [3] سلايد رسالة الحب -->
+    <div class="slide" id="slide-letter">
+        <h2>💌 رسالتي العميقة ليك</h2>
+        <div class="love-letter">تفيض في صدري مشاعر حب اعمق من ان احيطها برسالة كان قلبي كلما حاول ان يشرحك 
+            ازداد عجز لانك اكبر من كل شي في هذا القلب يوم مولدك هو اليوم الذي تعلمت فيه معنى ان يولد الانسان 
+            مرتين مرة حين يفتح عينيه على الدنيا ومرة حين تفتح له روح مثل روحك  .
+        </div>
+        <button class="btn" onclick="nextSlide()">السلايد التالي ✨</button>
+    </div>
+
+    <!-- [4] سلايد الذكريات (4 صور) -->
+    <div class="slide" id="slide-memories">
+        <h2>📸 ذكرياتنا سوا</h2>
+        <p class="subtitle">أيام محفورة في القلب</p>
+        <div class="gallery-grid">
+            <div class="memory-card">
+                <img src="photo1.jpg" alt="ذكريات 1"> <!-- غيري اسم الصورة لصورتك -->
+                <p>love you so much</p>
+            </div>
+            <div class="memory-card">
+                <img src="photo2.jpg" alt="ذكريات 2">
+                <p>my sweetheart</p>
+            </div>
+            <div class="memory-card">
+                <img src="photo3.jpg" alt="ذكريات 3">
+                <p>katkotiii</p>
+            </div>
+            <div class="memory-card">
+                <img src="photo4.PNG" alt="ذكريات 4">
+                <p>10-2-2025</p>
+            </div>
+        </div>
+        <button class="btn" onclick="nextSlide()">تابع الرحلة ❤️</button>
+    </div>
+
+    <!-- [5] سلايد مؤشر السعادة -->
+    <div class="slide" id="slide-happiness">
+        <h2>📈 مؤشر ارتفاع السعادة بوجودك</h2>
+        <p class="subtitle">قياس مستوى الفرح والراحة في قلبي</p>
+        
+        <div class="chart-container">
+            <div class="timeline-labels">
+                <span>10 / 2/2025 (البداية)</span>
+                <span>22 / 5/2026 (الليلة)</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="happinessBar"></div>
+                <div class="percentage-badge" id="happinessText">0%</div>
+            </div>
+        </div>
+        
+        <p class="happiness-note">السعادة ماشة ومقّبلة على فوق بس! 🚀</p>
+        <button class="btn" onclick="nextSlide()">نشوف الفيديو؟ 🎬</button>
+    </div>
+
+    <!-- [6] سلايد الفيديو -->
+    <div class="slide" id="slide-video">
+        <h2>🎥 لحظاتنا وفيديو خاص</h2>
+        <div class="video-wrapper">
+            <video id="myVideo" controls>
+                <source src="our-video.mp4" type="video/mp4"> <!-- اسم ملف الفيديو حقكم -->
+                متصفحك لا يدعم تشغيل الفيديو.
+            </video>
+        </div>
+        <button class="btn" onclick="stopVideoAndNext()">الخطوة الأخيرة 👑</button>
+    </div>
+
+    <!-- [7] السلايد الأخير -->
+    <div class="slide" id="slide-final">
+        <h1 class="final-title">كل عام وأنت معي يا كل دنيتي ❤️</h1>
+        <p class="final-quote"> انك خليلا للروح وحبيبها وانيسها ي حبي "
+        </p>
+        <p class="footer-credit">صُنع بكل الحب بواسطة أسيل</p>
+    </div>
+
+    <!-- ربط ملف الجافاسكريبت المنفصل -->
+    <script src="script.js"></script>
+</body>
+</html>
